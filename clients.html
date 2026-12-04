@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestion de la clientèle LUMA">
+  <title>Clients — LUMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#17231d;--cream:#f4f1e8;--green:#28714d;--lime:#dbe56d;--line:#e7e8e1;--muted:#758078;--white:#fff;--red:#b84545}
+    *{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+    .layout{min-height:100vh;display:grid;grid-template-columns:240px 1fr}.sidebar{background:var(--ink);color:white;padding:28px 18px;display:flex;flex-direction:column}.brand{font:800 25px Manrope,sans-serif;letter-spacing:-.06em;padding:0 12px 38px}.brand span{color:var(--lime)}.side-label{color:#8f9b93;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700;padding:0 12px 12px}.nav-link{display:flex;gap:12px;align-items:center;color:#c5cec7;text-decoration:none;padding:12px;border-radius:10px;font-size:14px;margin-bottom:4px}.nav-link.active,.nav-link:hover{background:#2b3a31;color:white}.nav-link.active{box-shadow:inset 3px 0 var(--lime)}.nav-icon{font-size:17px;width:20px;text-align:center}.side-bottom{margin-top:auto;border-top:1px solid #35443a;padding:20px 12px 0;color:#aab5ac;font-size:12px;line-height:1.6}
+    main{padding:36px clamp(20px,4vw,56px);max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.crumb{color:var(--muted);font-size:13px}.top-right{display:flex;align-items:center;gap:12px}.avatar{height:38px;width:38px;border-radius:50%;display:grid;place-items:center;background:var(--lime);font-weight:700;font-size:13px}.admin-name{font-size:13px;font-weight:700}.admin-role{font-size:11px;color:var(--muted);margin-top:2px}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--green);font-weight:700}h1{font:800 clamp(30px,4vw,42px)/1.1 Manrope,sans-serif;letter-spacing:-.055em;margin:8px 0}.subtitle{color:var(--muted);font-size:14px;margin:0}.button{border:0;border-radius:10px;padding:12px 17px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:8px;transition:.2s}.button:hover{transform:translateY(-1px)}.button-primary{background:var(--ink);color:white}.button-primary:hover{background:var(--green)}.button-light{background:white;border:1px solid var(--line);color:var(--ink)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:19px 20px}.stat-label{color:var(--muted);font-size:12px;display:flex;justify-content:space-between;align-items:center}.stat-icon{width:30px;height:30px;border-radius:9px;background:#eff4e8;display:grid;place-items:center}.stat-value{font:800 27px Manrope,sans-serif;letter-spacing:-.04em;margin-top:12px}.stat-note{font-size:11px;color:var(--green);margin-top:3px}
+    .panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.panel-head{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}.panel-title{font:700 17px Manrope,sans-serif}.panel-caption{font-size:12px;color:var(--muted);margin-top:4px}.tools{display:flex;gap:10px;align-items:center}.search{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 12px 0 36px;width:230px;outline:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23758078' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='5'/%3E%3Cpath d='m12 12 4 4'/%3E%3C/svg%3E") no-repeat 11px center;font-size:12px}.search:focus{border-color:var(--green)}select{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 30px 0 11px;background:white;color:var(--ink);font-size:12px;outline:none}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:780px}th{text-align:left;padding:13px 20px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;background:#fbfcfa}td{padding:15px 20px;border-top:1px solid #f0f1ed;font-size:13px}tbody tr:hover{background:#fbfcfa}.client{display:flex;align-items:center;gap:11px}.client-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e9efe5;color:var(--green);font-size:12px;font-weight:700;flex:none}.client-name{font-weight:700}.client-email{font-size:11px;color:var(--muted);margin-top:3px}.badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#eef5e9;color:#386b42;font-size:10px;font-weight:700}.badge.vip{background:#f8f2d9;color:#816b15}.badge.new{background:#edf1fa;color:#4f6697}.row-actions{display:flex;gap:6px}.small-action{height:30px;width:30px;border:1px solid var(--line);background:white;border-radius:8px;color:#58635b}.small-action:hover{background:#f0f4eb;color:var(--green)}.empty{text-align:center;padding:48px 20px;color:var(--muted);font-size:14px}.pagination{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+    dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));box-shadow:0 24px 80px #10201833;color:var(--ink)}dialog::backdrop{background:#10201877;backdrop-filter:blur(3px)}.modal-head{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font:700 20px Manrope,sans-serif;margin:0}.close{border:0;background:transparent;font-size:22px;color:var(--muted)}.form{padding:22px 24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700}.field input,.field select{height:43px;border:1px solid var(--line);border-radius:9px;padding:0 12px;width:100%;font-size:13px}.field input:focus,.field select:focus{outline:2px solid #28714d33;border-color:var(--green)}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:23px}.toast{position:fixed;right:22px;bottom:22px;background:var(--ink);color:white;border-radius:10px;padding:13px 18px;font-size:13px;box-shadow:0 10px 30px #0002;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:900px){.layout{grid-template-columns:72px 1fr}.sidebar{padding:25px 10px}.brand{padding:0 6px 35px;font-size:18px}.brand-text,.side-label,.nav-text,.side-bottom{display:none}.nav-link{justify-content:center;padding:13px 5px}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){main{padding:20px 14px}.layout{grid-template-columns:1fr}.sidebar{display:none}.topbar{margin-bottom:24px}.heading{align-items:flex-start;flex-direction:column}.stats{gap:9px;margin:20px 0}.stat{padding:14px}.stat-value{font-size:23px}.panel-head{align-items:flex-start;flex-direction:column;padding:17px}.tools{width:100%;flex-wrap:wrap}.search{flex:1;min-width:150px}.tools select{flex:1}.tools .button{flex:1;justify-content:center}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.pagination{gap:10px;flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">LUMA<span>.</span></div>
+      <div class="side-label">Boutique</div>
+      <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span><span class="nav-text">Vue d'ensemble</span></a>
+      <a class="nav-link" href="index.html#products"><span class="nav-icon">▦</span><span class="nav-text">Produits</span></a>
+      <a class="nav-link" href="#" aria-label="Commandes"><span class="nav-icon">▤</span><span class="nav-text">Commandes</span></a>
+      <a class="nav-link active" href="clients.html"><span class="nav-icon">♙</span><span class="nav-text">Clients</span></a>
+      <div class="side-bottom">Espace d'administration<br>© 2026 LUMA</div>
+    </aside>
+    <main>
+      <div class="topbar"><div class="crumb">Boutique <span> / </span> <strong>Clients</strong></div><div class="top-right"><div><div class="admin-name">Administration</div><div class="admin-role">Gestion de la boutique</div></div><div class="avatar">LU</div></div></div>
+      <div class="heading"><div><div class="eyebrow">Votre communauté</div><h1>Gestion des clients</h1><p class="subtitle">Consultez et gérez les informations de votre clientèle.</p></div><button class="button button-primary" id="addClient"><span>＋</span> Ajouter un client</button></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Total des clients <span class="stat-icon">♙</span></div><div class="stat-value" id="totalStat">0</div><div class="stat-note">Clients enregistrés</div></div>
+        <div class="stat"><div class="stat-label">Nouveaux ce mois <span class="stat-icon">✦</span></div><div class="stat-value" id="newStat">0</div><div class="stat-note">Inscrits ce mois-ci</div></div>
+        <div class="stat"><div class="stat-label">Clients VIP <span class="stat-icon">☆</span></div><div class="stat-value" id="vipStat">0</div><div class="stat-note">Membres privilégiés</div></div>
+        <div class="stat"><div class="stat-label">Contacts actifs <span class="stat-icon">✓</span></div><div class="stat-value" id="activeStat">0</div><div class="stat-note">Adresses e-mail uniques</div></div>
+      </div>
+      <section class="panel" aria-label="Liste des clients">
+        <div class="panel-head"><div><div class="panel-title">Tous les clients</div><div class="panel-caption" id="resultCaption">Votre liste de clientèle</div></div><div class="tools"><input class="search" id="searchInput" type="search" placeholder="Rechercher un client…" aria-label="Rechercher un client"><select id="statusFilter" aria-label="Filtrer par statut"><option value="all">Tous les statuts</option><option value="VIP">VIP</option><option value="Client">Client</option><option value="Nouveau">Nouveau</option></select><button class="button button-light" id="exportBtn">↓ Exporter</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Client</th><th>Téléphone</th><th>Ville</th><th>Statut</th><th>Inscription</th><th>Actions</th></tr></thead><tbody id="customerRows"></tbody></table><div class="empty" id="emptyState" hidden>Aucun client trouvé. Essayez une autre recherche ou ajoutez un client.</div></div>
+        <div class="pagination"><span id="showingText"></span><span>Les données affichées sont enregistrées dans ce navigateur.</span></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="clientDialog"><div class="modal-head"><h2 id="dialogTitle">Ajouter un client</h2><button class="close" type="button" id="closeDialog" aria-label="Fermer">×</button></div><form class="form" id="clientForm"><input type="hidden" id="clientId"><div class="form-grid"><div class="field"><label for="firstName">Prénom *</label><input id="firstName" required maxlength="60" autocomplete="given-name"></div><div class="field"><label for="lastName">Nom *</label><input id="lastName" required maxlength="60" autocomplete="family-name"></div><div class="field full"><label for="email">Adresse e-mail *</label><input id="email" type="email" required maxlength="254" autocomplete="email"></div><div class="field"><label for="phone">Téléphone</label><input id="phone" type="tel" maxlength="30" autocomplete="tel"></div><div class="field"><label for="city">Ville</label><input id="city" maxlength="80" autocomplete="address-level2"></div><div class="field full"><label for="status">Statut</label><select id="status"><option>Client</option><option>VIP</option><option>Nouveau</option></select></div></div><div class="form-actions"><button class="button button-light" type="button" id="cancelDialog">Annuler</button><button class="button button-primary" type="submit">Enregistrer</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const STORAGE_KEY = 'luma_customers_v1';
+    const starterCustomers = [
+      {id:'c1',firstName:'Amélie',lastName:'Laurent',email:'amelie.laurent@example.com',phone:'+33 6 12 34 56 78',city:'Paris',status:'VIP',createdAt:'2026-11-18'},
+      {id:'c2',firstName:'Thomas',lastName:'Bernard',email:'thomas.bernard@example.com',phone:'+33 6 23 45 67 89',city:'Lyon',status:'Client',createdAt:'2026-11-24'},
+      {id:'c3',firstName:'Sarah',lastName:'Petit',email:'sarah.petit@example.com',phone:'+33 6 34 56 78 90',city:'Bordeaux',status:'Nouveau',createdAt:'2026-12-01'},
+      {id:'c4',firstName:'Lucas',lastName:'Moreau',email:'lucas.moreau@example.com',phone:'+33 6 45 67 89 01',city:'Marseille',status:'Client',createdAt:'2026-12-02'},
+      {id:'c5',firstName:'Inès',lastName:'Robert',email:'ines.robert@example.com',phone:'+33 6 56 78 90 12',city:'Toulouse',status:'VIP',createdAt:'2026-12-03'}
+    ];
+    let customers;
+    try { customers = JSON.parse(localStorage.getItem(STORAGE_KEY)) || starterCustomers; }
+    catch { customers = starterCustomers; }
+    const rows = document.getElementById('customerRows');
+    const dialog = document.getElementById('clientDialog');
+    const form = document.getElementById('clientForm');
+    const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const initials = customer => `${customer.firstName?.[0] || ''}${customer.lastName?.[0] || ''}`.toUpperCase();
+    function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(customers)); } catch { notify('Stockage local indisponible sur ce navigateur.'); } }
+    function notify(message) { const toast=document.getElementById('toast'); toast.textContent=message; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),2600); }
+    function render() {
+      const query=document.getElementById('searchInput').value.trim().toLocaleLowerCase('fr');
+      const filter=document.getElementById('statusFilter').value;
+      const filtered=customers.filter(c=>`${c.firstName} ${c.lastName} ${c.email} ${c.phone} ${c.city}`.toLocaleLowerCase('fr').includes(query) && (filter==='all'||c.status===filter));
+      rows.innerHTML=filtered.map(c=>`<tr><td><div class="client"><div class="client-avatar">${safe(initials(c))}</div><div><div class="client-name">${safe(c.firstName)} ${safe(c.lastName)}</div><div class="client-email">${safe(c.email)}</div></div></div></td><td>${safe(c.phone||'—')}</td><td>${safe(c.city||'—')}</td><td><span class="badge ${c.status==='VIP'?'vip':c.status==='Nouveau'?'new':''}">${safe(c.status)}</span></td><td>${new Date(c.createdAt+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'})}</td><td><div class="row-actions"><button class="small-action" data-edit="${safe(c.id)}" aria-label="Modifier ${safe(c.firstName)} ${safe(c.lastName)}" title="Modifier">✎</button><button class="small-action" data-delete="${safe(c.id)}" aria-label="Supprimer ${safe(c.firstName)} ${safe(c.lastName)}" title="Supprimer">×</button></div></td></tr>`).join('');
+      document.getElementById('emptyState').hidden=filtered.length>0;
+      document.getElementById('showingText').textContent=`${filtered.length} client${filtered.length!==1?'s':''} affiché${filtered.length!==1?'s':''}`;
+      document.getElementById('resultCaption').textContent=`${customers.length} client${customers.length!==1?'s':''} dans votre liste`;
+      const now=new Date(), month=now.getMonth(), year=now.getFullYear();
+      document.getElementById('totalStat').textContent=customers.length;
+      document.getElementById('newStat').textContent=customers.filter(c=>{const d=new Date(c.createdAt+'T12:00:00');return d.getMonth()===month&&d.getFullYear()===year}).length;
+      document.getElementById('vipStat').textContent=customers.filter(c=>c.status==='VIP').length;
+      document.getElementById('activeStat').textContent=new Set(customers.map(c=>c.email.toLowerCase())).size;
+    }
+    function openNew() { form.reset(); document.getElementById('clientId').value=''; document.getElementById('dialogTitle').textContent='Ajouter un client'; dialog.showModal(); }
+    document.getElementById('addClient').addEventListener('click',openNew);
+    document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
+    document.getElementById('cancelDialog').addEventListener('click',()=>dialog.close());
+    document.getElementById('searchInput').addEventListener('input',render);
+    document.getElementById('statusFilter').addEventListener('change',render);
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const id=document.getElementById('clientId').value;
+      const customer={id:id||`c${Date.now()}`,firstName:document.getElementById('firstName').value.trim(),lastName:document.getElementById('lastName').value.trim(),email:document.getElementById('email').value.trim(),phone:document.getElementById('phone').value.trim(),city:document.getElementById('city').value.trim(),status:document.getElementById('status').value,createdAt:id?(customers.find(c=>c.id===id)?.createdAt||new Date().toISOString().slice(0,10)):new Date().toISOString().slice(0,10)};
+      if(customers.some(c=>c.email.toLowerCase()===customer.email.toLowerCase()&&c.id!==id)){notify('Cette adresse e-mail est déjà enregistrée.');return;}
+      if(id) customers=customers.map(c=>c.id===id?customer:c); else customers.unshift(customer);
+      save();render();dialog.close();notify(id?'Client modifié.':'Client ajouté.');
+    });
+    rows.addEventListener('click',event=>{
+      const edit=event.target.closest('[data-edit]');const remove=event.target.closest('[data-delete]');
+      if(edit){const c=customers.find(x=>x.id===edit.dataset.edit);if(!c)return;document.getElementById('clientId').value=c.id;document.getElementById('firstName').value=c.firstName;document.getElementById('lastName').value=c.lastName;document.getElementById('email').value=c.email;document.getElementById('phone').value=c.phone;document.getElementById('city').value=c.city;document.getElementById('status').value=c.status;document.getElementById('dialogTitle').textContent='Modifier le client';dialog.showModal();}
+      if(remove){const c=customers.find(x=>x.id===remove.dataset.delete);if(c&&confirm(`Supprimer ${c.firstName} ${c.lastName} de la liste ?`)){customers=customers.filter(x=>x.id!==c.id);save();render();notify('Client supprimé.');}}
+    });
+    document.getElementById('exportBtn').addEventListener('click',()=>{
+      const headers=['Prénom','Nom','E-mail','Téléphone','Ville','Statut','Inscription'];
+      const csv=[headers,...customers.map(c=>[c.firstName,c.lastName,c.email,c.phone,c.city,c.status,c.createdAt])].map(line=>line.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\r\n');
+      const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='clients-luma.csv';a.click();URL.revokeObjectURL(url);notify('Export CSV téléchargé.');
+    });
+    render();
+  </script>
+</body>
+</html>
